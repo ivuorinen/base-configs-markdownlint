@@ -46,6 +46,6 @@
   },
   "packageManager": "yarn@4.19.0",
   "devDependencies": {
-    "@ivuorinen/semantic-release-config": "^3.0.0"
+    "@ivuorinen/semantic-release-config": "^4.0.0"
   }
 }
