@@ -7,12 +7,11 @@
 # `versioning-strategy` also shape the security updates GitHub opens here.
 #
 # Without this file Dependabot copied the repository's chore(deps) style, which
-# @ivuorinen/semantic-release-config releases as a patch. These updates only
-# change yarn.lock, and the published tarball contains no lockfile (see `files`
-# in package.json), so each such release changed nothing for consumers. The
-# `lockfile` scope has no release rule, so like any chore it releases nothing.
-# (`actions` would too, but the shared Renovate preset reserves it for GitHub
-# Actions.)
+# .releaserc.json releases as a patch. These updates only change yarn.lock, and
+# the published tarball contains no lockfile (see `files` in package.json), so
+# each such release changed nothing for consumers. The `lockfile` scope has no
+# release rule, so like any chore it releases nothing. (`actions` would too, but
+# the shared Renovate preset reserves it for GitHub Actions.)
 #
 # `versioning-strategy: lockfile-only` is what keeps that title true: Dependabot
 # leaves any fix that needs a new range in package.json, which does ship to

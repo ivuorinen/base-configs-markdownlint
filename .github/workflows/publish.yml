@@ -56,28 +56,20 @@ jobs:
           registry-url: "https://registry.npmjs.org"
           scope: "@ivuorinen"
 
-      - name: Enable corepack
-        shell: sh
-        # .nvmrc pins Node 26, which no longer bundles corepack. Install a pinned
-        # copy with install scripts disabled — never a floating one in the job
-        # that holds the release credentials.
-        run: npm install -g --ignore-scripts corepack@0.35.0 && corepack enable
-
-      - name: Cache Node Modules
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: node_modules
-          key: node-modules-${{ hashFiles('.nvmrc', '**/yarn.lock') }}
-
-      # Unconditional and immutable: a package.json-only change keeps the cache
-      # key, and skipping the install on a hit would release against a stale
-      # tree (semantic-release reads its rules from node_modules).
-      - name: Install Dependencies
-        shell: bash
-        run: yarn install --immutable --mode=skip-build
-
+      # No dependency install: .releaserc.json holds every release rule and the
+      # action brings its own semantic-release, so nothing reads node_modules.
       - name: Semantic Release
         uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e # v8.1.4
+        with:
+          # This action runs semantic-release 25, which does not ship the
+          # conventionalcommits preset that .releaserc.json names. Preset 10
+          # cannot render notes there ("Missing helper"): it needs the changelog
+          # writer of semantic-release 26. Remove this input when the action
+          # moves to 26, which bundles the preset. Renovate does not track it.
+          # The hidden types in .releaserc.json carry both keys so that either
+          # preset hides them: 9 reads `hidden`, 10 reads `effect`. The rules
+          # are copied from @ivuorinen/semantic-release-config 4.0.0.
+          extra_plugins: conventional-changelog-conventionalcommits@9.3.1
         env:
           # No NPM_TOKEN: @semantic-release/npm publishes via OIDC Trusted
           # Publishing using the id-token: write permission above.

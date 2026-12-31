@@ -40,7 +40,7 @@ jobs:
         # only then, never a floating one.
         run: |
           if [ "$(node -p 'parseInt(process.versions.node, 10)')" -ge 25 ]; then
-            npm install -g --ignore-scripts corepack@0.35.0
+            npm install -g --ignore-scripts corepack@0.37.0
           fi
           corepack enable
 
