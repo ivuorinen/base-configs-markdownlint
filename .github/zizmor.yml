@@ -7,5 +7,4 @@ rules:
     # applies to a global tool.
     ignore:
       - pr-lint.yml
-      - publish.yml
       - test.yml
