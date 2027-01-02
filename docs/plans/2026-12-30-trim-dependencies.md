@@ -1,7 +1,7 @@
 # Plan: Trim and upgrade dependencies, embed the release config
 
 Date: 2026-12-30
-Status: DRAFT, awaiting approval to implement
+Status: IMPLEMENTED in #236, released as 2.0.10 on 2026-12-31
 
 ## Goal
 
